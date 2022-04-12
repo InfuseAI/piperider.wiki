@@ -317,8 +317,61 @@ Example:
 These are built-in assertions that you can use to test against table columns or rows.
 
 ## tableRowCountEqual
+
+The table row count should equal to the specified number.
+
+Example:
+```yaml
+- function: tableRowCountEqual
+  params: 1000
+```
+
 ## tableRowCountInRange
+
+The table row count should be in the specified range.
+
+Example:
+```yaml
+- function: tableRowCountInRange
+  params: [10, 1000] # [min, max]
+```
+
 ## tableColumnCountEqual
+
+The table column count should equal to the specified number.
+
+Example:
+```yaml
+- function: tableColumnCountEqual
+  params: 10
+```
+
 ## tableColumnCountInRange
+
+The table column count should be in the specified range.
+
+Example:
+```yaml
+- function: tableColumnCountInRange
+  params: [10, 1000] # [min, max]
+```
+
 ## tableColumnMatchList
+
+The table columns should match the exact list and the order should also be exactly the same.
+
+Example:
+```yaml
+- function: tableColumnMatchList
+  params: [id, name, created_at] # The order matters
+```
+
 ## tableColumnMatchSet
+
+The table columns should match the provided set.
+
+Example:
+```yaml
+- function: tableColumnMatchSet
+  params: [id, name, created_at]
+```
