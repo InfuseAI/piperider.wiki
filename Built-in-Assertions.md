@@ -107,7 +107,41 @@ Example:
 ```
 
 ## shouldBeType
+
+The specified column values should be the provided data type.
+
+The params field is a string representing the data type. The valid types are determined by the current backend implementation. For example, valid types for
+PandasDataset include any numpy dtype values (such as 'int64') or native python types (such as 'int'),
+whereas valid types for a SqlAlchemyDataset include types named by the current driver such as 'INTEGER'
+in most SQL dialects and 'TEXT' in dialects such as postgresql. Valid types for SparkDFDataset include
+'StringType', 'BooleanType' and other pyspark-defined type names. 
+
+Example:
+```yaml
+- function: shouldBeType
+  column:
+    - o_totalprice
+  params: int
+```
+
 ## shouldBeInTypes
+
+The specified column values should be in the provided data type list.
+
+The params field is a string representing the data type. The valid types are determined by the current backend implementation. For example, valid types for
+PandasDataset include any numpy dtype values (such as 'int64') or native python types (such as 'int'),
+whereas valid types for a SqlAlchemyDataset include types named by the current driver such as 'INTEGER'
+in most SQL dialects and 'TEXT' in dialects such as postgresql. Valid types for SparkDFDataset include
+'StringType', 'BooleanType' and other pyspark-defined type names. 
+
+Example:
+```yaml
+- function: shouldBeInTypes
+  column:
+    - o_totalprice
+  params: [ int, string ]
+```
+
 ## shouldBeInRange
 ## shouldMaxBeInRange
 ## shouldMinBeInRange
