@@ -3,6 +3,16 @@
 These are built-in assertions that you can use to test against column values.
 
 ## shouldExist
+
+The specified column should exists.
+
+Example:
+```
+- function: shouldExist
+  column:
+    - o_totalprice
+```
+
 ## shouldBeUnique
 ## shouldBeNull
 ## shouldNotBeNull
