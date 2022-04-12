@@ -1,5 +1,7 @@
 # Column
 
+These are built-in assertions that you can use to test against column values.
+
 ## shouldExist
 ## shouldBeUnique
 ## shouldBeNull
@@ -27,6 +29,8 @@
 ## shouldNotMatchRegexList
 
 # Table
+
+These are built-in assertions that you can use to test against table columns or rows.
 
 ## tableRowCountEqual
 ## tableRowCountInRange
