@@ -110,7 +110,7 @@ Example:
 
 The specified column values should be the provided data type.
 
-The params field is a string representing the data type. The valid types are determined by the current backend implementation. For example, valid types for
+The `params` field is a string representing the data type. The valid types are determined by the current backend implementation. For example, valid types for
 PandasDataset include any numpy dtype values (such as 'int64') or native python types (such as 'int'),
 whereas valid types for a SqlAlchemyDataset include types named by the current driver such as 'INTEGER'
 in most SQL dialects and 'TEXT' in dialects such as postgresql. Valid types for SparkDFDataset include
@@ -128,7 +128,7 @@ Example:
 
 The specified column values should be in the provided data type list.
 
-The params field is a string representing the data type. The valid types are determined by the current backend implementation. For example, valid types for
+The `params` field is a string representing the data type. The valid types are determined by the current backend implementation. For example, valid types for
 PandasDataset include any numpy dtype values (such as 'int64') or native python types (such as 'int'),
 whereas valid types for a SqlAlchemyDataset include types named by the current driver such as 'INTEGER'
 in most SQL dialects and 'TEXT' in dialects such as postgresql. Valid types for SparkDFDataset include
@@ -143,16 +143,134 @@ Example:
 ```
 
 ## shouldBeInRange
+
+The specified column values should be in the provided range.
+
+Example:
+```yaml
+- function: shouldBeInRange
+  column:
+    - o_totalprice
+  params: [100, 10000] # [min, max]
+```
+
 ## shouldMaxBeInRange
+
+The specified column max value should be in the provided range.
+
+Example:
+```yaml
+- function: shouldMaxBeInRange
+  column:
+    - o_totalprice
+  params: [100, 10000] # [min, max]
+```
+
 ## shouldMinBeInRange
+
+The specified column min value should be in the provided range.
+
+Example:
+```yaml
+- function: shouldMinBeInRange
+  column:
+    - o_totalprice
+  params: [100, 10000] # [min, max]
+```
+
 ## shouldMeanBeInRange
+
+The specified column mean value should be in the provided range.
+
+Example:
+```yaml
+- function: shouldMeanBeInRange
+  column:
+    - o_totalprice
+  params: [100, 10000] # [min, max]
+```
+
 ## shouldMedianBeInRange
+
+The specified column median value should be in the provided range.
+
+Example:
+```yaml
+- function: shouldMedianBeInRange
+  column:
+    - o_totalprice
+  params: [100, 10000] # [min, max]
+```
+
 ## shouldSumBeInRange
+
+The specified column sum value should be in the provided range.
+
+Example:
+```yaml
+- function: shouldSumBeInRange
+  column:
+    - o_totalprice
+  params: [100, 10000] # [min, max]
+```
+
 ## shouldStdevBeInRange
+
+The specified column standard deviation value should be in the provided range.
+
+Example:
+```yaml
+- function: shouldStdevBeInRange
+  column:
+    - o_totalprice
+  params: [100, 10000] # [min, max]
+```
+
 ## shouldLengthBeInRange
+
+The specified column values should be strings with length between the provided range.
+
+Example:
+```yaml
+- function: shouldLengthBeInRange
+  column:
+    - o_address
+  params: [10, 1000] # [min, max]
+```
+
 ## shouldBeJSONParseable
+
+The specified column values should be able to be parsed into a JSON object successfully.
+
+Example:
+```yaml
+- function: shouldBeJSONParseable
+  column:
+    - o_custom_attrs
+```
+
 ## shouldBeDateParseable
+
+The specified column values should be able to be parsed into a date successfully.
+
+Example:
+```yaml
+- function: shouldBeDateParseable
+  column:
+    - o_due_date
+```
+
 ## shouldMatchRegex
+
+The specified column values should be able to be parsed into a date successfully.
+
+Example:
+```yaml
+- function: shouldBeDateParseable
+  column:
+    - o_due_date
+```
+
 ## shouldNotMatchRegex
 ## shouldMatchRegexList
 ## shouldNotMatchRegexList
