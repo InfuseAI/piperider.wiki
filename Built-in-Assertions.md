@@ -262,18 +262,55 @@ Example:
 
 ## shouldMatchRegex
 
-The specified column values should be able to be parsed into a date successfully.
+The specified column values should be strings and match the provided regular expression.
 
 Example:
 ```yaml
-- function: shouldBeDateParseable
+- function: shouldMatchRegex
   column:
-    - o_due_date
+    - o_email
+  params: ^a
 ```
 
 ## shouldNotMatchRegex
+
+The specified column values should be strings and not match the provided regular expression.
+
+Example:
+```yaml
+- function: shouldNotMatchRegex
+  column:
+    - o_email
+  params: ^a
+```
+
 ## shouldMatchRegexList
+
+The specified column values should be strings and not match one of the provided regular expressions.
+
+Example:
+```yaml
+- function: shouldMatchRegexList
+  column:
+    - o_email
+  params: 
+    - ^a
+    - ^b
+```
+
 ## shouldNotMatchRegexList
+
+The specified column values should be strings and do not match any of the provided regular expressions.
+
+Example:
+```yaml
+- function: shouldNotMatchRegexList
+  column:
+    - o_email
+  params: 
+    - ^a
+    - ^b
+```
 
 # Table
 
